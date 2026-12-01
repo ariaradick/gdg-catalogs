@@ -13,7 +13,9 @@ readme = "README.md"
 requires-python = ">=3.9"
 dependencies = [
     "polars",
-    "validators"
+    "validators",
+    "pyyaml",
+    "urlpath"
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
