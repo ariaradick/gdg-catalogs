@@ -60,6 +60,9 @@ class Catalog(Config):
             df = self.df
         return df.get_column(self.pathColumn).to_list()
 
+    def group_by(self):
+        return self.df.group_by(self.groupby_attrs)
+
 def _open_yaml(config_file: str):
     if validators.url(config_file):
         with urllib.request.urlopen(path) as url:
@@ -96,9 +99,13 @@ def from_yaml(
     for k,v in kwargs.items():
         if k in config_dict.keys():
             config_dict[k] = v
-    catalog_file = config_dict["catalog_file"]
-    del config_dict["catalog_file"]
     return Catalog(
-        catalog_file,
         **config_dict
     )
+
+def open_catalog(path_to_file, **kwargs):
+    filePath = Path(path_to_file).resolve()
+    if filePath.suffix == '.yaml':
+        return from_yaml(path_to_file, **kwargs)
+    else:
+        return Catalog(path_to_file, **kwargs)
