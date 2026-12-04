@@ -1,4 +1,4 @@
-catalog_file: catalog.json
+catalog_path: catalog.json
 groupby_attrs: ["experiment_id", "realm", "frequency", "var_id"]
 variable_column: "var_id"
 path_column: "filepath"

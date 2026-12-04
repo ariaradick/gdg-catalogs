@@ -75,7 +75,7 @@ def _open_yaml(config_file: str):
 def _parse_yaml(config_file: str) -> dict:
     yaml_conf = _open_yaml(config_file)
 
-    catalog_file = yaml_conf.get("catalog_file", None)
+    catalog_file = yaml_conf.get("catalog_path", None)
     if catalog_file is not None:
         yamlPath = parse_path(config_file)
         full_catalog_file_path = str((yamlPath.parent / catalog_file).resolve())
@@ -83,7 +83,7 @@ def _parse_yaml(config_file: str) -> dict:
         full_catalog_file_path = None
 
     config_dict = {
-        "catalog_file": full_catalog_file_path,
+        "catalog_path": full_catalog_file_path,
         "groupby_attrs": yaml_conf.get("groupby_attrs", None),
         "variable_column": yaml_conf.get("variable_column", None),
         "path_column": yaml_conf.get("path_column", None),
