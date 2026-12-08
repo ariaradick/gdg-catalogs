@@ -1,1 +1,1 @@
-from .catalog import Catalog, from_yaml
+from .catalog import Catalog, from_yaml, open_catalog
