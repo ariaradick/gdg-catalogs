@@ -4,6 +4,7 @@ from .config import Config
 from .utils import _to_list, parse_path
 import polars as pl
 import validators
+from copy import deepcopy
 
 class Catalog(Config):
     df: pl.DataFrame
@@ -60,8 +61,14 @@ class Catalog(Config):
             df = self.df
         return df.get_column(self.pathColumn).to_list()
 
-    def group_by(self):
-        return self.df.group_by(self.groupby_attrs)
+    def group_by(self, *args, **kwargs):
+        if (len(args) == 0) and (len(kwargs) == 0):
+            return self.df.group_by(self.groupby_attrs)
+        else:
+            return self.df.group_by(*args, **kwargs)
+
+    def name_group(self, g):
+        return {key:val for key,val in zip(self.groupby_attrs, g)}
 
 def _open_yaml(config_file: str):
     if validators.url(config_file):
@@ -103,9 +110,15 @@ def from_yaml(
         **config_dict
     )
 
-def open_catalog(path_to_file, **kwargs):
-    filePath = Path(path_to_file).resolve()
-    if filePath.suffix == '.yaml':
-        return from_yaml(path_to_file, **kwargs)
-    else:
-        return Catalog(path_to_file, **kwargs)
+def open_catalog(catalog, **kwargs):
+    if type(catalog) == dict:
+        config = deepcopy(catalog)
+        for k,v in kwargs.items():
+            config[k] = v
+        return Catalog(**config)
+    elif type(catalog) == str:
+        filePath = parse_path(catalog)
+        if filePath.suffix == '.yaml':
+            return from_yaml(catalog, **kwargs)
+        else:
+            return Catalog(catalog, **kwargs)
